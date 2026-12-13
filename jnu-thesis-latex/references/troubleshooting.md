@@ -22,6 +22,7 @@
 
 | 现象 | 原因与处理 |
 |---|---|
+| 出现两个“参考文献”标题 | 忘记删掉示例里手动的 `\jnucenterchapter{参考文献}`（或 `\jnucentersection{参考文献}`），删掉后仅保留 `\printbibliography[heading=jnubib]` |
 | 文献表是空的 | 没有运行 biber，或 `\printbibliography[heading=jnubib]` 还是注释状态 |
 | 正文出现粗体的 key（如 **vaswani2017**） | `refs.bib` 里没有这个 key，或 key 拼写不一致 |
 | 正文出现 “??” | `\ref` 的标签不存在，或只编译了一遍。先修正标签，再完整编译 |

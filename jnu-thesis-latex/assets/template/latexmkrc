@@ -1,5 +1,5 @@
-# LaTeX MK build configuration for JNU Thesis
-# Usage: latexmk -pdf jnuthesis
+# LaTeX MK build configuration for JNU Thesis & Course Paper
+# Usage: latexmk -xelatex jnuthesis   (or: latexmk -xelatex jnucourse)
 
 # Use XeLaTeX as the default engine
 $pdf_mode = 5;
@@ -15,8 +15,10 @@ $clean_ext = 'aux bbl bcf blg fdb_latexmk fls log out run.xml synctex.gz toc tdo
 # Maximum number of runs
 $max_repeat = 5;
 
-# Preview PDF after compilation
-$pdf_previewer = 'open -a Skim %O %S';
+# Preview PDF after compilation (macOS only; use platform default elsewhere)
+if ($^O eq 'darwin') {
+  $pdf_previewer = 'open -a Skim %O %S';
+}
 
 # Print progress
 $silent = 0;

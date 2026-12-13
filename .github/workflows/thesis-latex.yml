@@ -15,13 +15,24 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - name: 用脚本新建论文项目
+      - name: 用脚本新建毕业论文项目
         run: >
           python jnu-thesis-latex/scripts/new_thesis.py build/thesis
           --title "测试题目" --name 测试 --student-id 2022000000 --fontset fandol
-      - name: XeLaTeX 编译
+      - name: XeLaTeX 编译毕业论文
         uses: xu-cheng/latex-action@v3
         with:
           root_file: jnuthesis.tex
           working_directory: build/thesis
+          latexmk_use_xelatex: true
+      - name: 用脚本新建课程论文项目
+        run: >
+          python jnu-thesis-latex/scripts/new_thesis.py build/course
+          --type course --title "测试课程论文题目" --course 人工智能导论
+          --name 测试 --student-id 2025000000 --fontset fandol
+      - name: XeLaTeX 编译课程论文
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: jnucourse.tex
+          working_directory: build/course
           latexmk_use_xelatex: true

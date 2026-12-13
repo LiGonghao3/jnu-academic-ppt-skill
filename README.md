@@ -222,11 +222,11 @@ API Key 只从环境变量 `OPENAI_API_KEY` 或技能目录下的 `.openai.json`
 - **诚实自检**：报告会区分"静态估算"和"PowerPoint 实测"，没实测过的不会写成已经实测。
 - **备注不是唯一交付**：WPS、手机和导出的 PDF 可能看不到备注，所以模拟问答一定会在对话里完整给出。
 
-## 附带：本科毕业论文 LaTeX 排版
+## 附带：本科毕业论文 & 课程论文 LaTeX 排版
 
-仓库里还有一个小技能 [`jnu-thesis-latex/`](jnu-thesis-latex)，用来按暨南大学本科毕业论文（设计）官方格式排版 LaTeX 论文。它能新建项目、填好封面，帮你把草稿或 Word 内容整理进模板，编译时自动检查未定义的引用、文献和缺字。安装方式与上面相同，把整个文件夹放进技能目录即可，然后对 AI 说"用暨大毕业论文 LaTeX 模板帮我排版论文"。
+仓库里还有一个小技能 [`jnu-thesis-latex/`](jnu-thesis-latex)，用来按暨南大学官方格式排版本科毕业论文（`jnuthesis`）与本科生课程论文（`jnucourse`）。它能新建项目、填好封面，帮你把草稿或 Word 内容整理进模板，编译时自动检查未定义的引用、文献和缺字。安装方式与上面相同，把整个文件夹放进技能目录即可，然后对 AI 说"用暨大毕业论文 / 课程论文 LaTeX 模板帮我排版论文"。
 
-模板本身来自 [SolarAscent/JNU-Thesis-LaTeX-Template](https://github.com/SolarAscent/JNU-Thesis-LaTeX-Template)，按 GPL-3.0 许可随附，并做了两处符合学校规范的小修正（见其中的 `NOTICE.md`）。需要 XeLaTeX；没有本地环境时可以用 Overleaf。
+模板本身来自 [SolarAscent/JNU-Thesis-LaTeX-Template](https://github.com/SolarAscent/JNU-Thesis-LaTeX-Template)，按 GPL-3.0 许可随附，并补充了本科生课程论文模板及多处符合学校规范的修正（见其中的 `NOTICE.md`）。需要 XeLaTeX；没有本地环境时可以用 Overleaf。
 
 ## 仓库结构
 
@@ -246,7 +246,7 @@ jnu-academic-ppt-skill/
 │   ├── references/        # 按需加载的详细规范
 │   ├── scripts/           # 生成、自检、预览、生图脚本
 │   └── themes/            # 五套主题：stencil.pptx + theme.json + 预览图
-└── jnu-thesis-latex/      # 附带的毕业论文 LaTeX 技能（模板为 GPL-3.0）
+└── jnu-thesis-latex/      # 附带的本科毕业论文 & 课程论文 LaTeX 技能（模板为 GPL-3.0）
 ```
 
 ## 已知限制

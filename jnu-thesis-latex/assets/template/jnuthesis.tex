@@ -1,7 +1,7 @@
 %%
 %% !TEX program = xelatex
 %%
-%% 暨南大学本科毕业论文 LaTeX 模板 v2.0 — 示例主文件
+%% 暨南大学本科毕业论文 LaTeX 模板 v2.1 — 示例主文件
 %%
 %% 本文件逐页复刻官方 Word 模板：
 %%   第 1 页        官方封面（本科毕业论文封面.docx）
@@ -141,28 +141,28 @@
   \centering
   \caption{合金钢的化学成分与力学性能}
   \label{tab:alloy}
-  {\jnutablecell
+  {\jnutablecell\renewcommand{\arraystretch}{1.25}%
   \begin{tabular}{c|c|c|c|c|c|c|c|c|c}
     \hline
-    \multirow{2}{*}{\makecell{材料\\名称}} &
-      \multicolumn{4}{c|}{化学成分（％）} &
+    \multirow{5}{*}{\makecell{材料\\名称}} &
+      \multicolumn{4}{c|}{化学成分（\%）} &
       \multicolumn{5}{c}{力学性能} \\
     \cline{2-10}
     & C & Mn & Cr & 其他 &
-      \makecell{抗拉强\\度\\$\sigma_{\mathrm{b}}$\\/N/mm$^2$} &
-      \makecell{屈服强\\度\\$\sigma_{\mathrm{s}}$\\/N/mm$^2$} &
-      \makecell{弹性模\\量\\E\\/N/mm$^2$} &
-      \makecell{伸长率\\$\delta$\\/\%} &
-      \makecell{布氏硬\\度\textsuperscript{①}\\/HBS} \\
+      \makecell{抗拉\\强度\\$\sigma_{\mathrm{b}}$\\/N/mm$^2$} &
+      \makecell{屈服\\强度\\$\sigma_{\mathrm{s}}$\\/N/mm$^2$} &
+      \makecell{弹性\\模量\\$E$\\/N/mm$^2$} &
+      \makecell{伸长\\率\\$\delta$\\/\%} &
+      \makecell{布氏\\硬度\textsuperscript{①}\\/HBS} \\
     \hline
-    … & … & & & & & & & & \\
+    $\cdots$ & $\cdots$ & & & & & & & & \\
     \hline
   \end{tabular}}
 \end{table}
 
-【插图规范】
-
 \clearpage
+
+【插图规范】
 
 1. 插图应与文字内容相符。所有制图应符合国家标准和专业标准。对无规定符号的图形应采用该行业的常用画法；
 
@@ -170,40 +170,42 @@
 
 \begin{figure}[htbp]
   \centering
-  \begin{tikzpicture}[x=1.05cm,y=0.55mm,font=\fontsize{12pt}{14pt}\selectfont\songti]
-    % axes
-    \draw (0,0) -- (6.4,0);
+  \begin{tikzpicture}[x=1.25cm,y=0.58mm,font=\fontsize{10.5bp}{14bp}\selectfont\songti]
+    % axes (start x-axis at origin x=0.9 so it does not cross y-tick 0)
+    \draw (0.9,0) -- (6.3,0);
     \draw (0.9,0) -- (0.9,86);
     % y ticks and labels
     \foreach \y in {0,10,...,80} {
-      \draw (0.9,\y) -- ++(-0.08,0) node[left]{\y};
+      \draw (0.9,\y) -- ++(-0.07,0) node[left=2pt]{\y};
     }
     % x ticks and labels
     \foreach \x/\l in {0.9/0, 2.6/0.2, 4.3/0.4, 6.0/0.6} {
-      \draw (\x,0) -- ++(0,-2) node[below]{\l};
+      \draw (\x,0) -- ++(0,-2.2) node[below=2pt]{\l};
     }
-    % series 1
-    \draw[blue!60!black, thick]
+    % series 1 (blue diamond, true 1:1 pt aspect ratio)
+    \draw[blue!65!black, thick]
       (1.75,65.5) -- (2.6,67.5) -- (4.3,70.5);
     \foreach \p in {(1.75,65.5),(2.6,67.5),(4.3,70.5)}
-      \fill[blue!60!black] \p ++(-0.07,0) -- ++(0.07,3.2) -- ++(0.07,-3.2) -- ++(-0.07,-3.2) -- cycle;
-    % series 2
+      \fill[blue!65!black] \p ++(-2.8pt,0) -- ++(2.8pt,2.8pt) -- ++(2.8pt,-2.8pt) -- ++(-2.8pt,-2.8pt) -- cycle;
+    % series 2 (magenta square, true 1:1 pt aspect ratio)
     \draw[magenta, thick]
       (1.75,40.5) -- (2.6,41.5) -- (4.3,41.5);
     \foreach \p in {(1.75,40.5),(2.6,41.5),(4.3,41.5)}
-      \fill[magenta] \p ++(-0.09,-2) rectangle ++(0.18,4);
-    % axis titles
-    \node[below=18pt] at (3.4,-2) {注水压力（MPa）};
-    \node[rotate=90] at (0.05,43) {驱油效率（\%）};
-    % title and legend
-    \node at (3.6,95) {注水压力对驱油效率的影响};
-    \node at (3.6,-26) {
-      \tikz{\draw[blue!60!black,thick] (0,0)--(0.8,0);
-            \fill[blue!60!black] (0.33,-0.07) -- (0.4,0.07) -- (0.47,-0.07) -- (0.4,-0.21) -- cycle;}
-      一次驱油效率\hspace{1.5\ccwd}
-      \tikz{\draw[magenta,thick] (0,0)--(0.8,0);
-            \fill[magenta] (0.32,-0.08) rectangle (0.48,0.08);}
-      二次驱油效率};
+      \fill[magenta] \p ++(-2.4pt,-2.4pt) rectangle ++(4.8pt,4.8pt);
+    % axis titles (well clear of tick labels and legend)
+    \node at (3.55,-19) {注水压力（MPa）};
+    \node[rotate=90] at (-0.05,43) {驱油效率（\%）};
+    % chart title and legend
+    \node at (3.55,95) {注水压力对驱油效率的影响};
+    \node at (3.55,-34) {%
+      \tikz[baseline=-0.5ex]{%
+        \draw[blue!65!black,thick] (0,0) -- (0.75cm,0);
+        \fill[blue!65!black] (0.375cm,0) ++(-2.8pt,0) -- ++(2.8pt,2.8pt) -- ++(2.8pt,-2.8pt) -- ++(-2.8pt,-2.8pt) -- cycle;}%
+      \hspace{0.3em}一次驱油效率\hspace{1.5em}%
+      \tikz[baseline=-0.5ex]{%
+        \draw[magenta,thick] (0,0) -- (0.75cm,0);
+        \fill[magenta] (0.375cm,0) ++(-2.4pt,-2.4pt) rectangle ++(4.8pt,4.8pt);}%
+      \hspace{0.3em}二次驱油效率};
   \end{tikzpicture}
   \caption{注水压力对驱油效率的影响}
   \label{fig:example}
@@ -245,8 +247,8 @@
 
 3.参考文献著录中需要注意：个人作者（包括译者、编者）著录时一律姓在前，名在后，由于各国（或民族）的姓名写法不同，著录时应特别注意，名可缩写为首字母（大写），但不加编写点（·）。另外，作者（主要责任者）不多于3人时要全部写出，并用“，”号相隔；3人以上只列出前3人，后加“等”或相应的文字如“et al”。“等”或“et al”前加“，”号。
 
-% 写论文时：删除上方说明文字，引用处用 \supercite{key}，并解除下行注释自动生成
-% GB/T 7714-2015 格式的参考文献表（文献库见 refs.bib）：
+% 写论文时：删除上方 \jnucenterchapter{参考文献} 及说明文字，引用处用 \supercite{key}，
+% 并解除下行注释自动生成 GB/T 7714-2015 格式的参考文献表（文献库见 refs.bib）：
 % \printbibliography[heading=jnubib]
 
 %% ===== 附录 =====

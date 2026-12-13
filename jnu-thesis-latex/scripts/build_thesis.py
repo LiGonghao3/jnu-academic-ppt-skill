@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""编译暨大毕业论文，并把日志里真正要处理的问题挑出来。
+"""编译暨大本科毕业论文或课程论文，并把日志里真正要处理的问题挑出来。
 
 先试 latexmk；latexmk 跑不起来时（Windows 上的 MiKTeX 常因缺 Perl 失败）
 自动退回 xelatex → biber → xelatex → xelatex 手动流程。
 
 用法：
-    python build_thesis.py [jnuthesis.tex]
+    python build_thesis.py [jnuthesis.tex | jnucourse.tex]
 退出码：0=生成了 PDF 且干净；1=编译错误、没有 PDF、未定义的引用/文献或缺字。
 """
 from __future__ import annotations
@@ -94,10 +94,18 @@ def report(tex: Path) -> bool:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="编译暨大毕业论文并汇总问题")
-    ap.add_argument("tex", nargs="?", default="jnuthesis.tex")
+    ap = argparse.ArgumentParser(description="编译暨大本科论文（毕业论文 / 课程论文）并汇总问题")
+    ap.add_argument("tex", nargs="?", default=None,
+                    help="主 .tex 文件；省略时自动检测 jnuthesis.tex 或 jnucourse.tex")
     a = ap.parse_args()
-    tex = Path(a.tex).resolve()
+    if a.tex:
+        tex = Path(a.tex).resolve()
+    elif Path("jnuthesis.tex").exists():
+        tex = Path("jnuthesis.tex").resolve()
+    elif Path("jnucourse.tex").exists():
+        tex = Path("jnucourse.tex").resolve()
+    else:
+        tex = Path("jnuthesis.tex").resolve()
     if not tex.exists():
         sys.exit(f"找不到 {tex}")
     built = build(tex)

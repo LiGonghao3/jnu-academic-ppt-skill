@@ -8,7 +8,7 @@
 %%   官方正文  暨南大学本科毕业论文模板20260413.dot (body, 14 pages)
 %%
 %% Ground truth measured from Microsoft Word:
-%%   margins  top/bottom 2.54cm, left 3cm, right 2cm
+%%   margins  top/bottom 2.5cm, left 3cm, right 2cm
 %%   spacing  body lines advance 32.5bp (Word "1.5 lines" snapped to the grid;
 %%            font-size independent — 14bp body and 15bp 诚信 both 32.5bp)
 %%   header   1.5cm from edge, 宋体 9pt + rule; footer 1.75cm, Times 9pt
@@ -190,7 +190,7 @@
 \xeCJKDeclareCharClass{CJK}{"2460 -> "24FF}
 
 %% ============================================================================
-%%  Word line grid: 19.05pt pitch, body snaps to 2 lines = 38.1pt
+%%  Typography sizes (32.5bp Word document grid pitch)
 %% ============================================================================
 
 % Body text: SimSun 14bp (四号) on the 32.5bp grid pitch.
@@ -213,7 +213,7 @@
 % Cover fields: 14bp.
 \newcommand{\jnu@fieldsize}{\fontsize{14bp}{24bp}\selectfont}
 
-\AtBeginDocument{\jnu@body\songti}
+\AtBeginDocument{\jnu@body\songti\frenchspacing}
 
 % Displayed equations sit on the airy Word grid; keep moderate skips.
 \AtBeginDocument{%
@@ -389,10 +389,10 @@
   skip=6pt,
 }
 
-\renewcommand{\thefigure}{\arabic{chapter}-\arabic{figure}}
-\renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
 % Word tags displayed equations as （式 3-1） at the right margin.
-\renewcommand{\theequation}{\arabic{chapter}-\arabic{equation}}
+\renewcommand{\theequation}{\thechapter-\arabic{equation}}
 \newtagform{jnu}{（式\,}{）}
 \usetagform{jnu}
 
@@ -401,8 +401,8 @@
   tablename = {表},
 }
 
-% Word-grid table cells: 14bp on tall lines.
-\newcommand{\jnutablecell}{\fontsize{14bp}{30bp}\selectfont\songti}
+% Table cell font: 12bp/18bp Songti (crisp, balanced line height in multi-line headers).
+\newcommand{\jnutablecell}{\fontsize{12bp}{18bp}\selectfont\songti}
 
 %% ============================================================================
 %%  Metadata
@@ -438,11 +438,19 @@
 % A field row: bold 14pt label spread over a fixed 6-char box (so every
 % underline starts at the same x), then an underline to the right margin.
 % #1 = label (2 or 4 chars), #2 = content
+\newlength{\jnu@fieldulinewidth}
+\newlength{\jnu@fieldcontentwidth}
 \newcommand{\jnu@fieldrow}[2]{%
   \par\noindent
   \makebox[6\ccwd][s]{\jnu@fieldsize\songti\bfseries #1}%
   \hspace{0.4\ccwd}%
-  {\jnu@fieldsize\songti\uline{\makebox[\dimexpr\linewidth-6.4\ccwd\relax][c]{#2\strut}}}%
+  \setlength{\jnu@fieldulinewidth}{\dimexpr\linewidth-6.4\ccwd\relax}%
+  \settowidth{\jnu@fieldcontentwidth}{\jnu@fieldsize\songti #2}%
+  \ifdim\jnu@fieldcontentwidth>\jnu@fieldulinewidth
+    \parbox[t]{\jnu@fieldulinewidth}{\jnu@fieldsize\songti\centering\CJKunderline{#2}}%
+  \else
+    {\jnu@fieldsize\songti\uline{\makebox[\jnu@fieldulinewidth][c]{#2\strut}}}%
+  \fi
   \par
 }
 
@@ -451,6 +459,7 @@
   \thispagestyle{jnu-empty}%
   \begingroup
     \setlength{\parindent}{0pt}%
+    \hbadness=10000
     \setstretch{1.0}%            % cover rows are single-spaced (not 1.5)
     \centering
     \vspace*{0mm}

@@ -428,8 +428,22 @@ class Builder:
                  size=size, color="ink", bullet=s.get("bullet_char", "▪"),
                  line_spacing=1.45, space_after=gap_pt)
 
+    def _lead_band(self, slide, s, l, t, w, h):
+        """在正文区顶部画 lead 结论句，返回让出这条之后剩下的区域。
+        bullets、image-text、table 等自己排 lead；其余版式统一走这里，
+        否则 deck.json 里写的 lead 会被静默丢掉。"""
+        lead = s.get("lead")
+        if not lead:
+            return t, h
+        lead_h = self.p(0.82)
+        set_text(textbox(slide, l, t, w, lead_h).text_frame, lead, self.t,
+                 role="body", size=self.ts("lead", 18), color="primary",
+                 bold=True, anchor="middle", line_spacing=1.25)
+        return t + lead_h + self.p(0.12), h - lead_h - self.p(0.12)
+
     def s_two_col(self, slide, s):
         l, t, w, h = self.g("body")
+        t, h = self._lead_band(slide, s, l, t, w, h)
         gap = self.p(0.5)
         cw = (w - gap) / 2
         cols = s.get("columns") or [{}, {}]
@@ -473,6 +487,7 @@ class Builder:
 
     def s_cards(self, slide, s):
         l, t, w, h = self.g("body")
+        t, h = self._lead_band(slide, s, l, t, w, h)
         cards = s.get("cards") or []
         n = max(1, len(cards))
         gap = self.p(0.32)
@@ -572,6 +587,7 @@ class Builder:
 
     def s_image_full(self, slide, s):
         l, t, w, h = self.g("body")
+        t, h = self._lead_band(slide, s, l, t, w, h)
         cap = s.get("caption")
         cap_h = self.p(0.45) if cap else 0
         self._place_image(slide, s, "image", l, t, w, h - cap_h)
@@ -583,6 +599,7 @@ class Builder:
 
     def s_compare(self, slide, s):
         l, t, w, h = self.g("body")
+        t, h = self._lead_band(slide, s, l, t, w, h)
         gap, pad = self.p(0.4), self.p(0.28)
         cw = (w - gap) / 2
         pair = s.get("sides") or s.get("columns") or [{}, {}]
@@ -622,6 +639,7 @@ class Builder:
 
     def s_timeline(self, slide, s):
         l, t, w, h = self.g("body")
+        t, h = self._lead_band(slide, s, l, t, w, h)
         steps = s.get("steps") or s.get("items") or []
         n = max(1, len(steps))
         axis_y = t + h * 0.42
@@ -652,6 +670,7 @@ class Builder:
 
     def s_steps(self, slide, s):
         l, t, w, h = self.g("body")
+        t, h = self._lead_band(slide, s, l, t, w, h)
         steps = s.get("steps") or s.get("items") or []
         n = max(1, len(steps))
         gap, arrow, pad = self.p(0.26), self.p(0.30), self.p(0.22)
@@ -678,6 +697,7 @@ class Builder:
 
     def s_kpi(self, slide, s):
         l, t, w, h = self.g("body")
+        t, h = self._lead_band(slide, s, l, t, w, h)
         items = s.get("items") or s.get("kpis") or []
         n = max(1, len(items))
         gap, pad = self.p(0.4), self.p(0.25)
@@ -1096,7 +1116,9 @@ class Builder:
         if not source:
             return
         l, t, w, h = self.g("footer")
-        set_text(textbox(slide, l, t, w, h).text_frame,
+        box = textbox(slide, l, t, w, h)
+        box.name = "source_footer"  # 体检据此把页脚排除在正文密度之外
+        set_text(box.text_frame,
                  "来源：" + str(source), self.t, role="body",
                  size=self.ts("caption", 11), color="muted",
                  align="right", anchor="middle", space_after=0, line_spacing=1.0)
@@ -1157,7 +1179,9 @@ class Builder:
                 if fn:
                     getattr(self, fn)(sl, s)
 
-            self._add_source(sl, s.get("source"))
+            # quote 的 source 是引文署名，版式里已经画了「—— 出处」，页脚不再重复
+            if lay != "quote":
+                self._add_source(sl, s.get("source"))
             self.notes(sl, self._notes_for(s))
 
         if self.deck.get("qa") and not self._qa_written:

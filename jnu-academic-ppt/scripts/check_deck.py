@@ -216,8 +216,11 @@ def check(pptx_path, theme_name=None, deep=False):
             if shell:
                 continue  # 剩下的检查都只针对我们生成的内容
 
+            # 页脚「来源：…」本来就用 caption 小字号，不是被自动压小的正文
+            footer = name.startswith("source_footer")
+
             # ---- 4. 字号 ----
-            if not nav:
+            if not nav and not footer:
                 for r in rs:
                     pt = r.font.size.pt if r.font.size else None
                     if pt and pt < min_pt - 0.01:
@@ -240,7 +243,7 @@ def check(pptx_path, theme_name=None, deep=False):
 
             if box and not is_nav_item(sh):
                 text_boxes.append((name, box, txt))
-                if not nav:
+                if not nav and not footer:
                     body_chars += text_width_units(txt)
 
         # ---- 3. 重叠 ----

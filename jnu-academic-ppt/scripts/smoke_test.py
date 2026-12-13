@@ -110,6 +110,30 @@ def _regressions(out_dir):
     else:
         print("OK  图表跟随主题配色并渲染 lead，表格单元格垂直居中")
 
+    # 5b. 所有内容版式都要渲染 lead，不能静默丢掉；quote 的出处不在页脚重复
+    lead_slides = [
+        {"layout": "two-col", "columns": [{"bullets": ["a"]}, {"bullets": ["b"]}]},
+        {"layout": "cards", "cards": [{"title": "a"}, {"title": "b"}]},
+        {"layout": "compare", "sides": [{"bullets": ["a"]}, {"bullets": ["b"]}]},
+        {"layout": "timeline", "steps": [{"title": "a"}, {"title": "b"}]},
+        {"layout": "steps", "steps": [{"title": "a"}, {"title": "b"}]},
+        {"layout": "kpi", "items": [{"value": "1", "label": "a"}]},
+        {"layout": "image-full", "image": str(ROOT / "assets" / "sample-pipeline.png")},
+    ]
+    prs, _ = _probe(out_dir, "lead", slides=[{"layout": "cover"}] + [
+        dict(s, title=s["layout"], lead="结论句") for s in lead_slides] + [
+        {"layout": "quote", "title": "引文", "text": "一句话", "source": "出处"},
+        {"layout": "closing"}])
+    dropped = [s["layout"] for s, sl in zip(lead_slides, list(prs.slides)[1:])
+               if not any(sh.has_text_frame and sh.text_frame.text == "结论句"
+                          for sh in sl.shapes)]
+    quote = list(prs.slides)[1 + len(lead_slides)]
+    dup = any(sh.name == "source_footer" for sh in quote.shapes)
+    if dropped or dup:
+        fails.append(f"lead 被丢掉的版式：{dropped}；quote 页脚重复出处：{dup}")
+    else:
+        print("OK  所有内容版式渲染 lead，quote 出处不在页脚重复")
+
     # 5a. 三线表：工具链可用时生成图片；禁用时必须回退原生可编辑表格
     three_line = [
         {"layout": "cover"},

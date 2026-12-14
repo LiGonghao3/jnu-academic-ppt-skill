@@ -1,8 +1,21 @@
-# 暨大学术 PPT Skill
+# 暨南大学学术工具箱（PPT 汇报 & 论文 LaTeX）
 
-给 AI 助手用的暨南大学学术汇报技能：把**一周的流水账、素材文件夹、论文 PDF 或口述**整理成讲得清、有证据的汇报，再套用暨大主题生成**可编辑的 .pptx**，并附上模拟导师问答。
+面向暨南大学学生的学术模板与 AI 技能合集，同时覆盖**学术汇报 PPT** 与 **本科论文 LaTeX 排版（毕业论文 & 课程论文）**两大高频场景。
 
-适用于每周组会、论文精读、开题、中期、毕业答辩和竞赛答辩。支持 **Claude Code / Claude 桌面版**、**OpenAI Codex**，以及任何能运行 Python 的 AI 助手。
+- **不用 AI**：直接下载 5 套暨大 `.pptx` 模板，或直接取用毕业论文 / 课程论文 LaTeX 模板（支持本地 XeLaTeX 与 Overleaf）。
+- **配合 AI**：支持 **Claude Code / Claude 桌面版**、**OpenAI Codex**、**Antigravity** 以及任何支持 Agent Skills / Python 的 AI 助手。
+
+| 模块 | 技能目录 | 覆盖场景 | 快速直达 |
+|---|---|---|---|
+| **第一部分：学术汇报 PPT** | [`jnu-academic-ppt/`](jnu-academic-ppt) | 组会、论文精读、开题/中期/毕业答辩、竞赛汇报；附 5 套暨大 `.pptx` 模板 | [直接下 PPT 模板](#不用-ai直接下载-5-套-ppt-模板) · [PPT 效果展示](#效果展示一份真实的论文精读) |
+| **第二部分：本科论文 LaTeX** | [`jnu-thesis-latex/`](jnu-thesis-latex) | **本科毕业论文（`jnuthesis`）**与**本科生课程论文（`jnucourse`）**；附官方 Word 原件与示例 PDF | [直接用 LaTeX 模板](#不用-ai直接获取论文-latex-模板) · [论文版式预览](#模板样式展示) |
+| **第三部分：安装与仓库说明** | 两个技能共用 | Claude Code / Codex 安装、依赖配置、仓库结构、贡献与许可 | [安装指南](#第三部分安装仓库结构与许可) |
+
+---
+
+## 第一部分：学术汇报 PPT（`jnu-academic-ppt`）
+
+把**一周的流水账、素材文件夹、论文 PDF 或口述**整理成讲得清、有证据的汇报，再套用暨大主题生成**可编辑的 `.pptx`**，并附上模拟导师问答。
 
 <p align="center">
   <img src="examples/attention-is-all-you-need/preview/teal-s07.jpg" width="49%" alt="示例：Transformer 结构页">
@@ -10,11 +23,9 @@
 </p>
 <p align="center"><sub>以上两页出自下方的 <a href="#效果展示一份真实的论文精读">Transformer 论文精读示例</a>，由本技能生成；正文、原生表格和图表可以直接编辑，选择 LaTeX 三线表时表格会作为高清图片插入</sub></p>
 
----
+### 不用 AI？直接下载 5 套 PPT 模板
 
-## 不用 AI？直接下载 PPT 模板
-
-五套暨大 PowerPoint 模板（.pptx）都放在 [`templates/`](templates) 文件夹里，**不装技能也能直接下载使用**，用 PowerPoint 或 WPS 打开后替换文字即可。
+五套暨大 PowerPoint 模板（`.pptx`）都放在 [`templates/`](templates) 文件夹里，**不装技能也能直接下载使用**，用 PowerPoint 或 WPS 打开后替换文字即可。
 
 | 模板（点击进入下载页） | 风格 | 适合场合 | 页数 | 对应技能主题 |
 |---|---|---|---|---|
@@ -28,7 +39,7 @@
 
 > **字体说明**：为了控制体积，模板里没有内嵌字体。模板 3、5 用到的**思源宋体 / 思源黑体**是免费开源字体，可从 [Adobe Fonts 的 GitHub](https://github.com/adobe-fonts) 下载安装；没安装时 PowerPoint 会自动用系统字体代替，排版可能略有变化。模板 5 的英文标题原本使用商业字体 Akzidenz-Grotesk，未安装时会显示为替代字体。
 
-## 效果展示：一份真实的论文精读
+### 效果展示：一份真实的论文精读
 
 用本技能为 *Attention Is All You Need*（Vaswani et al., NIPS 2017）做的约 20 分钟精读汇报，共 21 页，分为问题与动机、方法拆解、论文证据、复现与评价、对我们的启发五章。实验部分用原文 Table 3 做成了原生可编辑图表，并对照了一份 GitHub 上的第三方复现结果。
 
@@ -45,9 +56,9 @@
   <img src="examples/attention-is-all-you-need/preview/four-themes-s13.jpg" width="90%" alt="同一页在四套主题中的效果">
 </p>
 
-四份成品 .pptx、全部 21 页的总览图、内容源文件 `deck.json` 和原文配图都在 [`examples/attention-is-all-you-need/`](examples/attention-is-all-you-need)，可以直接下载。
+四份成品 `.pptx`、全部 21 页的总览图、内容源文件 `deck.json` 和原文配图都在 [`examples/attention-is-all-you-need/`](examples/attention-is-all-you-need)，可以直接下载。
 
-### 模拟导师问答（节选）
+#### 模拟导师问答（节选）
 
 交付 PPT 时，技能会同时给出一份模拟问答。每题都写明可能怎么问、建议怎么答，以及**你现在还缺什么材料**。它不替你编答案，而是提前告诉你哪里会被问住。
 
@@ -69,7 +80,7 @@
 
 完整 8 题见 [模拟导师问答.md](examples/attention-is-all-you-need/模拟导师问答.md)。
 
-## 它和"让 AI 直接做个 PPT"有什么不同
+### 它和"让 AI 直接做个 PPT"有什么不同
 
 - **先理清主线，再做页面。** AI 会先把你的材料整理成"进展 → 证据 → 卡点 → 下一步"（组会）或"背景 → 方法 → 结果 → 不足"（答辩），在对话里给出每页标题，确认后再生成。
 - **不编数字。** 结论、指标、引用都必须能追溯到你给的材料；信息不够时 AI 会追问或做短版，不会注水。
@@ -77,68 +88,7 @@
 - **交付前自检。** 自动检查缺图、模板占位字残留、文字溢出和越界、字号过小、对比度不足、图片模糊或变形、单页字数过多。缺图会直接中止导出，不会把占位框当成品交给你。
 - **模拟导师问答。** 组会 5–8 题、答辩 8–12 题，逐题写"可能怎么问 / 建议怎么答 / 你还缺什么"。完整版在对话里给出，精简版会写进结尾页备注。
 
-## 安装
-
-先把仓库下载到本地：
-
-```bash
-git clone https://github.com/LiGonghao3/jnu-academic-ppt-skill.git
-```
-
-真正的技能是仓库里的 `jnu-academic-ppt/` 文件夹，按你用的 AI 助手把它放到对应位置：
-
-| 助手 | 放到哪里 |
-|---|---|
-| Claude Code（个人全局） | `~/.claude/skills/jnu-academic-ppt/` |
-| Claude Code（只在某个项目里用） | `<项目>/.claude/skills/jnu-academic-ppt/` |
-| OpenAI Codex | `~/.codex/skills/jnu-academic-ppt/` |
-| 其他支持 Agent Skills 的助手 | 按该助手的技能目录放置；或者直接让它阅读 `jnu-academic-ppt/SKILL.md` |
-
-Windows 用户把 `~` 换成 `C:\Users\<你的用户名>`。想随仓库更新，可以用符号链接代替复制：
-
-```powershell
-# PowerShell（可能需要管理员权限或已开启开发者模式）
-New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills\jnu-academic-ppt" -Target "<仓库路径>\jnu-academic-ppt"
-```
-
-### Python 依赖
-
-在 Claude Code 或本地命令行里生成 PPT 需要 Python 3.9 及以上版本：
-
-```bash
-python -m pip install -r jnu-academic-ppt/requirements.txt
-```
-
-> Windows 提示：如果输入 `python` 弹出了微软商店，说明它只是占位程序。请改用 `py`、Anaconda，或从 [python.org](https://www.python.org/downloads/) 安装 Python。
-
-Codex 会优先使用它自带的演示文稿和生图能力，通常不需要你额外配置 Python 或 API Key。
-
-LaTeX 不是必装依赖。需要论文风格的实验三线表时，可额外安装 XeLaTeX（推荐，也支持 LuaLaTeX / pdfLaTeX）、`booktabs`、`ctex` 和 `pdftocairo`；未检测到完整工具链时，技能会自动改用 PowerPoint 原生表格，不影响生成整份 PPT。
-
-## 怎么用
-
-装好后直接对 AI 说话即可，例如：
-
-> 帮我用暨大主题做这周组会的 PPT，10 分钟，导师和同门听。材料在 `第12周流水账.md`。
-
-> 把这篇论文做成精读汇报，重点讲方法和它对我们组的启发。
-
-> 我要做毕业答辩，这是论文和实验图的文件夹，帮我先出大纲。
-
-> 把这组实验结果排成正式的 LaTeX 三线表；如果这台电脑没有 LaTeX，就用可编辑的原生表格。
-
-只有你明确提到"暨大风格"或本技能的主题时，它才会启用；普通商务 PPT 不会误触发。
-
-### 四种准备材料的方式
-
-1. **每周随手记（推荐）**：复制 [`assets/weekly-template.md`](jnu-academic-ppt/assets/weekly-template.md)，一周里有进展、数字、失败尝试时记一行，汇报前交给 AI。
-2. **素材文件夹**：把实验截图、表格、代码输出、参考文献放进一个文件夹，告诉 AI 时长和听众。
-3. **论文 PDF**：上传论文，说明为什么选它、最想讲哪部分、和你们组的工作有什么关系。
-4. **直接口述**："这周干了什么、最重要的结论是什么、卡在哪、下周做什么"。
-
-AI 每轮只会追问 2–4 个真正缺的信息，不会让你填一整张表。更详细的说明见 [用户教程](jnu-academic-ppt/references/user-guide.md)。
-
-## 五套主题
+### 五套主题
 
 | 主题 | 风格 | 默认用于 | 封面 | 内容页 |
 |---|---|---|---|---|
@@ -150,7 +100,30 @@ AI 每轮只会追问 2–4 个真正缺的信息，不会让你填一整张表�
 
 同一份内容可以随时换主题重新生成；换主题后会重新自检，标题换行和图片裁切可能需要微调。
 
-## 命令行用法（不经过 AI 也能用）
+### PPT 技能用法（AI 对话 & 命令行）
+
+装好技能后直接对 AI 说话即可，例如：
+
+> 帮我用暨大主题做这周组会的 PPT，10 分钟，导师和同门听。材料在 `第12周流水账.md`。
+
+> 把这篇论文做成精读汇报，重点讲方法和它对我们组的启发。
+
+> 我要做毕业答辩，这是论文和实验图的文件夹，帮我先出大纲。
+
+> 把这组实验结果排成正式的 LaTeX 三线表；如果这台电脑没有 LaTeX，就用可编辑的原生表格。
+
+只有你明确提到"暨大风格"或本技能的主题时，它才会启用；普通商务 PPT 不会误触发。
+
+#### 四种准备材料的方式
+
+1. **每周随手记（推荐）**：复制 [`assets/weekly-template.md`](jnu-academic-ppt/assets/weekly-template.md)，一周里有进展、数字、失败尝试时记一行，汇报前交给 AI。
+2. **素材文件夹**：把实验截图、表格、代码输出、参考文献放进一个文件夹，告诉 AI 时长和听众。
+3. **论文 PDF**：上传论文，说明为什么选它、最想讲哪部分、和你们组的工作有什么关系。
+4. **直接口述**："这周干了什么、最重要的结论是什么、卡在哪、下周做什么"。
+
+AI 每轮只会追问 2–4 个真正缺的信息，不会让你填一整张表。更详细的说明见 [用户教程](jnu-academic-ppt/references/user-guide.md)。
+
+#### 命令行用法（不经过 AI 也能用）
 
 内容写在一份 `deck.json` 里，格式见 [deck.json 规范](jnu-academic-ppt/references/deck-schema.md)，可参考 [`examples/`](jnu-academic-ppt/examples) 里的组会和答辩示例。以下命令在仓库根目录运行：
 
@@ -164,7 +137,7 @@ python jnu-academic-ppt/scripts/check_deck.py 组会.pptx --theme jnu-teal
 
 | 脚本 | 作用 |
 |---|---|
-| `build_deck.py` | deck.json + 主题 → 可编辑 .pptx。缺图默认中止；调试版式时可加 `--allow-missing-assets` |
+| `build_deck.py` | `deck.json` + 主题 → 可编辑 `.pptx`。缺图默认中止；调试版式时可加 `--allow-missing-assets` |
 | `check_deck.py` | 11 项静态自检；Windows 装有 PowerPoint 时加 `--deep` 可实测文字外框 |
 | `render_preview.ps1` | 用本机 PowerPoint 把每页导出成 PNG，加 `-Contact` 会拼一张总览图（仅 Windows） |
 | `gen_figure.py` | 在没有原生生图能力时，调用 OpenAI 图像接口生成**概念示意图** |
@@ -173,101 +146,185 @@ python jnu-academic-ppt/scripts/check_deck.py 组会.pptx --theme jnu-teal
 
 `render_preview.ps1` 和 `--deep` 只会关闭它们自己启动的 PowerPoint，不会影响你已经打开的文件。
 
-### 常用 deck.json 选项
+#### 常用选项：紧凑模式、三线表与 AI 生图
 
-- `meta.duration_minutes`：写 10 分钟以内时自动进入**紧凑模式**，省掉目录页和章节过渡页；也可以用 `meta.presentation_mode` 写 `"compact"` 或 `"standard"` 来强制指定。
-- 顶层 `qa`：结构化的模拟问答，会以精简版（600 字以内，按整题取舍）写进结尾页备注。
-- `layout: "chart"`：原生可编辑的柱状图、条形图和折线图，数据会嵌进 PPT 里的 Excel 工作簿；可以在柱子上标数值，变化量图可以用红绿两色区分下降和提升。
+- **紧凑模式与问答备注**：`meta.duration_minutes` 写 10 分钟以内时自动进入紧凑模式（省掉目录页与章节过渡页，也可用 `meta.presentation_mode` 指定 `"compact"` / `"standard"`）；顶层 `qa` 会以精简版写进结尾页备注。
+- **原生图表与三线表**：`layout: "chart"` 生成原生可编辑柱状/条形/折线图；`layout: "three-line-table"` 优先用 LaTeX `booktabs` 生成论文级透明 PNG 三线表，无 LaTeX 时自动回退为可编辑原生表格（详见 [tables.md](jnu-academic-ppt/references/tables.md) 与 [三线表示例.deck.json](jnu-academic-ppt/examples/%E4%B8%89%E7%BA%BF%E8%A1%A8%E7%A4%BA%E4%BE%8B.deck.json)）。
+- **AI 概念示意图**：优先级为真实实验图 → 论文原图 → 助手自带生图 → `gen_figure.py`（只用于概念示意图与流程图，禁止画具体数据曲线）。
 
-### 实验结果三线表
+---
 
-需要汇报模型对比、消融实验或参数敏感性结果时，使用 `layout: "three-line-table"`。技能会优先用 LaTeX `booktabs` 生成论文风格的三线表，并以高分辨率透明 PNG 放进 PPT；原始数据仍保留在 `deck.json` 中。LaTeX 工具链不可用或编译失败时，会给出提示并自动回退到可编辑的 PowerPoint 原生表格。
+## 第二部分：本科论文 LaTeX 排版（`jnu-thesis-latex`）
+
+对照暨南大学官方 Word 原件校准的两套 LaTeX 模板——同时涵盖**本科毕业论文（设计）**与**本科生课程论文**，配有一键建项目与编译检错脚本，既可以直接下载上传 Overleaf 使用，也可以作为 AI 技能把 Word 草稿或 Markdown 笔记直接排成符合学校规范的 PDF。
+
+### 不用 AI？直接获取论文 LaTeX 模板
+
+模板源文件全部位于 [`jnu-thesis-latex/assets/template/`](jnu-thesis-latex/assets/template)，官方 Word 模板与撰写规范原件保存在 [`jnu-thesis-latex/assets/official/`](jnu-thesis-latex/assets/official) 供核对：
+
+| 模板 | 文档类与主文件 | 基类 | 适用内容 | 示例 PDF |
+|---|---|---|---|---|
+| **本科毕业论文（设计）** | [`jnuthesis.cls`](jnu-thesis-latex/assets/template/jnuthesis.cls) / [`jnuthesis.tex`](jnu-thesis-latex/assets/template/jnuthesis.tex) | `ctexbook` | 校徽校名封面、楷体诚信声明、中英文摘要、目录、分章正文、GB/T 7714 参考文献、附录、致谢 | [jnuthesis-example.pdf](examples/jnu-thesis-latex/jnuthesis-example.pdf)（15 页） |
+| **本科生课程论文** | [`jnucourse.cls`](jnu-thesis-latex/assets/template/jnucourse.cls) / [`jnucourse.tex`](jnu-thesis-latex/assets/template/jnucourse.tex) | `ctexart` | 居中宋体课程论文封面（含`课程名称`）、题目/摘要/关键词与正文连续排版、可选页眉与目录 | [jnucourse-example.pdf](examples/jnu-thesis-latex/jnucourse-example.pdf)（5 页） |
+
+> **直接编译（需 XeLaTeX）**：下载 `jnu-thesis-latex/assets/template/` 整个目录，在本地执行 `latexmk -xelatex jnuthesis.tex`（或 `jnucourse.tex`）；也可以打包上传到 **Overleaf / TeXPage**，在设置中把 Compiler 改为 **XeLaTeX**（Overleaf 建议文档类选项改用 `fontset=fandol`，或按 [`fonts/README.md`](jnu-thesis-latex/assets/template/fonts/README.md) 上传中易字体用 `fontset=bundled`）。
+
+### 模板样式展示
+
+#### 本科毕业论文（`jnuthesis`）
+
+<p align="center">
+  <img src="examples/jnu-thesis-latex/preview/thesis-cover.jpg" width="31%" alt="毕业论文封面">
+  <img src="examples/jnu-thesis-latex/preview/thesis-abstract.jpg" width="31%" alt="毕业论文中文摘要与页眉">
+  <img src="examples/jnu-thesis-latex/preview/thesis-body.jpg" width="31%" alt="毕业论文插图与公式编号">
+</p>
+<p align="center"><sub>从左至右：封面（校徽校名、自动折行下划线）、中文摘要页（小二标题与页眉横线）、正文插图与公式（<code>图 3-1</code>、<code>（式 3-1）</code> 与居中页码）；完整 15 页见 <a href="examples/jnu-thesis-latex/jnuthesis-example.pdf">jnuthesis-example.pdf</a></sub></p>
+
+#### 本科生课程论文（`jnucourse`）
+
+<p align="center">
+  <img src="examples/jnu-thesis-latex/preview/course-cover.jpg" width="31%" alt="课程论文封面">
+  <img src="examples/jnu-thesis-latex/preview/course-body.jpg" width="31%" alt="课程论文摘要与正文">
+  <img src="examples/jnu-thesis-latex/preview/course-fig.jpg" width="31%" alt="课程论文表格与插图">
+</p>
+<p align="center"><sub>从左至右：居中宋体封面（36/18/15/14 bp 精确对齐官方 <code>.docx</code> XML）、摘要/关键词与正文连续排版、表格与插图示例；完整 5 页见 <a href="examples/jnu-thesis-latex/jnucourse-example.pdf">jnucourse-example.pdf</a></sub></p>
+
+### 它和"让 AI 自己找个 LaTeX 模板写"有什么不同
+
+- **按官方 Word 原件校准**：页边距（上/下 2.5 cm、左 3 cm、右 2 cm）、32.5 bp 官方行距网格（Word“1.5 倍行距 + 对齐网格”）、宋体正文 / 宋体加粗标题 / Times New Roman 西文，均对照 `assets/official/` 实测校准。
+- **细节与边角全打磨**：
+  - 参考文献内置 `biblatex` + `gb7714-2015` 顺序编码制，`\supercite` / `\upcite` 自动输出带方括号上标并压缩连续引用（如 `[1-3]`）。
+  - 图表公式按章/节自动编号为 `图 1-1`、`表 1-1`、`（式 1-1）`；课程论文未分节时自动回退为 `图 1`、`表 1`、`（式 1）`；进入 `\jnuappendix` 附录后自动切换为 `图 A-1`、`表 A-1`、`（式 A-1）`。
+  - 超长封面题目或课程名称自动居中折行并逐行加下划线，不会冲出版心。
+- **跨平台字体方案**：`fontset=auto`（默认）自动适配 Windows（SimSun/SimHei/KaiTi）、macOS（Songti/Heiti/Kaiti）、Linux（Noto/Fandol），也支持 `fontset=bundled` 自带字体定稿。
+- **自动编译与日志检错**：`build_thesis.py` 优先调用 `latexmk`，在 Windows MiKTeX 缺 Perl 时自动降级为 `xelatex → biber → xelatex ×2`，并自动筛出编译错误、未定义引用（`??`）、未定义文献和字体缺字。
+- **AI 排版防呆**：`SKILL.md` 与 `references/` 会约束 AI 不擅自改 `.cls` 版式、不编造参考文献、自动清理官方占位说明文字并核对字数与引用格式。
+
+### 论文技能用法（AI 对话 & 命令行）
+
+装好 [`jnu-thesis-latex/`](jnu-thesis-latex) 技能后，可以直接对 AI 说：
+
+> 用暨大毕业论文 LaTeX 模板帮我新建一个项目，把我这份 Word 初稿整理进去并编译成 PDF。
+
+> 用暨大课程论文 LaTeX 模板帮我排版这门《自然语言处理导论》的结课论文，加上正文页眉和参考文献。
+
+也可以直接用内置脚本在命令行一键建项目、填封面、编译检错：
 
 ```bash
-# 检查这台电脑能否生成 LaTeX 三线表
-python jnu-academic-ppt/scripts/render_latex_table.py --check
+# 1. 新建本科毕业论文项目（默认 --type thesis）
+python jnu-thesis-latex/scripts/new_thesis.py 我的毕业论文 \
+    --title "中文论文题目" --en-title "English Thesis Title" \
+    --college 信息科学技术学院 --department 计算机科学系 --major 人工智能 \
+    --name 张三 --student-id 2022000001 --advisor 李四 \
+    --date 2027-05-20 --fontset windows
+
+# 2. 新建本科生课程论文项目（--type course；如需正文页眉可加 --header）
+python jnu-thesis-latex/scripts/new_thesis.py 我的课程论文 --type course \
+    --title "基于深度学习的自然语言处理综述" --course 自然语言处理导论 \
+    --college 信息科学技术学院 --major 人工智能 \
+    --name 张三 --student-id 2025000001 --advisor 李四 \
+    --date 2026-12-14 --fontset windows
+
+# 3. 编译并自动检查错误 / 缺字 / 未定义引用（进入项目目录运行，自动识别 jnuthesis.tex 或 jnucourse.tex）
+python jnu-thesis-latex/scripts/build_thesis.py
 ```
 
-```json
-{
-  "layout": "three-line-table",
-  "title": "本文方法在三项指标上均高于基线",
-  "header": ["方法", "Accuracy (%)", "Macro-F1", "耗时 (h)"],
-  "rows": [
-    ["Baseline", "78.2 ± 0.3", "0.761 ± 0.004", "4.1"],
-    ["Ours", "81.6 ± 0.2", "0.803 ± 0.003", "4.6"]
-  ],
-  "bold_cells": [[2, 2], [2, 3]],
-  "source": "三次独立实验的均值 ± 标准差"
-}
-```
+详细写作命令、格式规范核对表与排障见 [`writing-guide.md`](jnu-thesis-latex/references/writing-guide.md)、[`format-spec.md`](jnu-thesis-latex/references/format-spec.md) 与 [`troubleshooting.md`](jnu-thesis-latex/references/troubleshooting.md)。
 
-LaTeX 版更正式，但在 PowerPoint 中是图片，不能逐格编辑；如果现场还要频繁改数字，直接使用 `layout: "table"` 更合适。完整字段、字体与回退规则见 [实验结果表与 LaTeX 三线表](jnu-academic-ppt/references/tables.md)，可运行的例子见 [三线表示例.deck.json](jnu-academic-ppt/examples/%E4%B8%89%E7%BA%BF%E8%A1%A8%E7%A4%BA%E4%BE%8B.deck.json)。
+> **提交前请务必核对**：本模板是社区整理的非官方 LaTeX 版本，学院或任课教师可能对页眉、页码、参考文献等另有规定。正式提交前，请务必将编译出的 PDF 与学院当年下发的官方模板（可对照 `jnu-thesis-latex/assets/official/` 原件）逐页比对。
 
-### AI 生图
+---
 
-优先级：你自己的真实图片和实验输出 → 论文原图 → 助手自带的生图工具 → `gen_figure.py`。
+## 第三部分：安装、仓库结构与许可
+
+### 安装 AI 技能（两个技能可按需装一个，或一起装）
+
+先把仓库下载到本地：
 
 ```bash
-python jnu-academic-ppt/scripts/gen_figure.py --check          # 检查接口配置
-python jnu-academic-ppt/scripts/gen_figure.py "自注意力连接任意两个位置的示意图" --out 素材/attn.png --theme jnu-teal
+git clone https://github.com/LiGonghao3/jnu-academic-ppt-skill.git
 ```
 
-API Key 只从环境变量 `OPENAI_API_KEY` 或技能目录下的 `.openai.json` 读取（已加入 `.gitignore`），也支持用 `base_url` 走中转服务。**AI 只能画概念示意图、流程图和装饰图，不能画实验结果、曲线或任何带具体数据的图**；图注需要标明"示意图（AI 生成）"。
+仓库里包含两个独立的技能文件夹：**`jnu-academic-ppt/`**（PPT 汇报）与 **`jnu-thesis-latex/`**（本科论文 LaTeX），按你使用的 AI 助手放到对应技能目录即可：
 
-## 设计原则
+| 助手 | PPT 技能目录 | 论文 LaTeX 技能目录 |
+|---|---|---|
+| Claude Code（个人全局） | `~/.claude/skills/jnu-academic-ppt/` | `~/.claude/skills/jnu-thesis-latex/` |
+| Claude Code（项目级） | `<项目>/.claude/skills/jnu-academic-ppt/` | `<项目>/.claude/skills/jnu-thesis-latex/` |
+| OpenAI Codex | `~/.codex/skills/jnu-academic-ppt/` | `~/.codex/skills/jnu-thesis-latex/` |
+| 其他支持 Agent Skills 的助手 | 放入该助手技能目录，或让其阅读 `jnu-academic-ppt/SKILL.md` | 放入该助手技能目录，或让其阅读 `jnu-thesis-latex/SKILL.md` |
 
-- **信息量适中**：普通内容页建议 80–180 字，至少说清"结论/主题、证据、解释"中的两项。结果页必须交代指标、基线、评测口径和来源。细节放备注或备份页。
-- **可编辑优先**：正文、普通表格和图表使用原生对象；照片、论文原图、模板背景，以及用户选择的 LaTeX 三线表是图片。三线表的原始数据始终保留在 `deck.json` 中。
-- **诚实自检**：报告会区分"静态估算"和"PowerPoint 实测"，没实测过的不会写成已经实测。
-- **备注不是唯一交付**：WPS、手机和导出的 PDF 可能看不到备注，所以模拟问答一定会在对话里完整给出。
+Windows 用户把 `~` 换成 `C:\Users\<你的用户名>`。想随仓库自动更新，可以用符号链接代替复制：
 
-## 附带：本科毕业论文 & 课程论文 LaTeX 排版
+```powershell
+# PowerShell（可能需要管理员权限或已开启开发者模式）
+New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills\jnu-academic-ppt" -Target "<仓库路径>\jnu-academic-ppt"
+New-Item -ItemType SymbolicLink -Path "$HOME\.claude\skills\jnu-thesis-latex" -Target "<仓库路径>\jnu-thesis-latex"
+```
 
-仓库里还有一个小技能 [`jnu-thesis-latex/`](jnu-thesis-latex)，用来按暨南大学官方格式排版本科毕业论文（`jnuthesis`）与本科生课程论文（`jnucourse`）。它能新建项目、填好封面，帮你把草稿或 Word 内容整理进模板，编译时自动检查未定义的引用、文献和缺字。安装方式与上面相同，把整个文件夹放进技能目录即可，然后对 AI 说"用暨大毕业论文 / 课程论文 LaTeX 模板帮我排版论文"。
+#### 环境依赖
 
-模板本身来自 [SolarAscent/JNU-Thesis-LaTeX-Template](https://github.com/SolarAscent/JNU-Thesis-LaTeX-Template)，按 GPL-3.0 许可随附，并补充了本科生课程论文模板及多处符合学校规范的修正（见其中的 `NOTICE.md`）。需要 XeLaTeX；没有本地环境时可以用 Overleaf。
+- **PPT 生成（Python 3.9+）**：
+  ```bash
+  python -m pip install -r jnu-academic-ppt/requirements.txt
+  ```
+  > Windows 提示：如果输入 `python` 弹出了微软商店，请改用 `py`、Anaconda，或从 [python.org](https://www.python.org/downloads/) 安装 Python。Codex 会优先使用自带演示文稿与生图能力。
+- **论文编译 & PPT 三线表（XeLaTeX）**：本地安装 TeX Live / MiKTeX / MacTeX（论文编译必须使用 **XeLaTeX** + `biber`，不可用 pdfLaTeX）；不想装本地环境时，论文可直接传 Overleaf（Compiler 选 XeLaTeX），PPT 三线表在无 LaTeX 时会自动回退为可编辑原生表格。
 
-## 仓库结构
+### 仓库结构
 
 ```text
 jnu-academic-ppt-skill/
 ├── README.md
 ├── LICENSE
-├── templates/             # ← 五套暨大 PPT 模板，不用 AI 也能直接下载使用
-├── examples/              # ← 完整示例：Transformer 论文精读（四种主题的成品 + 模拟问答）
-├── .github/workflows/     # 自动冒烟测试、论文模板编译测试
-├── jnu-academic-ppt/      # ← PPT 技能本体，安装时只需要这个文件夹
-│   ├── SKILL.md           # 技能入口（AI 读这个）
-│   ├── agents/openai.yaml # Codex 界面元数据
+├── .github/workflows/                 # CI：PPT 冒烟测试 + 毕业论文/课程论文 XeLaTeX 编译测试
+├── templates/                         # 五套暨大 PPT 模板（.pptx），不用 AI 直接下载
+├── examples/                          # 双向效果展示
+│   ├── attention-is-all-you-need/     # PPT 完整示例（Transformer 精读四主题成品 + 预览图 + 模拟问答）
+│   └── jnu-thesis-latex/              # 论文示例（毕业论文 15 页 PDF + 课程论文 5 页 PDF + 预览图）
+├── jnu-academic-ppt/                  # 技能 1：暨大学术 PPT 技能
+│   ├── SKILL.md                       # 技能入口
+│   ├── agents/openai.yaml             # Codex 界面元数据
 │   ├── requirements.txt
-│   ├── assets/            # 周记模板、示例配图
-│   ├── examples/          # 组会、答辩示例 deck.json
-│   ├── references/        # 按需加载的详细规范
-│   ├── scripts/           # 生成、自检、预览、生图脚本
-│   └── themes/            # 五套主题：stencil.pptx + theme.json + 预览图
-└── jnu-thesis-latex/      # 附带的本科毕业论文 & 课程论文 LaTeX 技能（模板为 GPL-3.0）
+│   ├── assets/                        # 周记模板、示例配图
+│   ├── examples/                      # 组会、答辩、三线表示例 deck.json
+│   ├── references/                    # 详细规范与用户教程
+│   ├── scripts/                       # 生成、自检、预览、三线表、生图脚本
+│   └── themes/                        # 五套主题：stencil.pptx + theme.json + 预览图
+└── jnu-thesis-latex/                  # 技能 2：暨大本科论文 LaTeX 技能（模板为 GPL-3.0）
+    ├── SKILL.md                       # 技能入口
+    ├── agents/openai.yaml             # Codex 界面元数据
+    ├── assets/
+    │   ├── template/                  # jnuthesis / jnucourse 文档类、示例主文件、refs.bib、fonts 说明
+    │   └── official/                  # 学校官方毕业论文与课程论文 Word 原件（供格式核对）
+    ├── references/                    # 写作指引、格式规范要点、常见问题
+    └── scripts/                       # new_thesis.py（一键建项目）与 build_thesis.py（编译检错）
 ```
 
-## 已知限制
+### 设计原则与已知限制
 
-- `--deep` 实测和 `render_preview.ps1` 需要 Windows 和桌面版 PowerPoint；其他环境只做静态估算，报告里会明确说明。
-- LaTeX 三线表依赖本机 LaTeX 与 PDF 转图工具，生成后在 PPT 中不可逐格编辑；缺少工具链时会自动回退为原生表格。
-- 模板字体在别的电脑上可能被替换。去陌生电脑演示时，建议另存一份 PDF 备用。
-- 换主题不能保证像素级一致，换完需要重新检查换行和图片裁切。
+- **信息严谨、诚实自检**：PPT 技能坚持先理主线再出页、不编数字、原生对象优先、区分静态估算与 PowerPoint 实测；论文技能坚持不改 `.cls` 版式、不编造参考文献、自动检查缺字与未定义引用。
+- **环境限制**：PPT 的 `--deep` 实测与 `render_preview.ps1` 仅支持 Windows 桌面版 PowerPoint；PPT 换主题后需重新核对换行与图片裁切；论文模板在不同系统上因中文字体差异可能略有细微差别，定稿前请对照官方模板核验。
 
-## 参与贡献
+### 参与贡献
 
-欢迎提 Issue 和 PR，比如新增主题、改进版式、修 bug。提交前请运行：
+欢迎提 Issue 和 PR（新增 PPT 主题、完善论文模板规范、修 bug 等）。提交前请运行：
 
 ```bash
+# PPT 冒烟与回归测试
 python jnu-academic-ppt/scripts/smoke_test.py
+
+# 论文模板新建与编译测试
+python jnu-thesis-latex/scripts/new_thesis.py /tmp/test-thesis --title "测试" --name 测试 --fontset auto
+python jnu-thesis-latex/scripts/build_thesis.py /tmp/test-thesis/jnuthesis.tex
+python jnu-thesis-latex/scripts/new_thesis.py /tmp/test-course --type course --title "测试" --course 测试课程 --name 测试 --fontset auto
+python jnu-thesis-latex/scripts/build_thesis.py /tmp/test-course/jnucourse.tex
 ```
 
-新增主题的流程（从原始模板提炼外壳、编写 `theme.json`、生成预览）见 [主题规范](jnu-academic-ppt/references/themes.md)。
+新增 PPT 主题流程见 [主题规范](jnu-academic-ppt/references/themes.md)。
 
-## 许可与素材说明
+### 许可与素材说明
 
-代码和文档采用 [MIT 许可](LICENSE)，`jnu-thesis-latex/assets/template/` 中的 LaTeX 模板除外，它沿用上游的 GPL-3.0 许可。
-
-`templates/` 中的模板文件，以及 `themes/` 中的背景、校徽、校园照片和版式设计，均来自暨南大学发布的 PPT 模板，相关权利归原权利人所有，不在 MIT 许可范围内，请在符合学校规定的场合使用。本项目为学生自发的开源工具，并非暨南大学官方项目。
+- 本仓库代码与文档采用 [MIT 许可](LICENSE)。
+- `jnu-thesis-latex/assets/template/` 中的 LaTeX 模板衍生自 [SolarAscent/JNU-Thesis-LaTeX-Template](https://github.com/SolarAscent/JNU-Thesis-LaTeX-Template)，继续沿用 **GPL-3.0 许可**（详见 [`NOTICE.md`](jnu-thesis-latex/assets/template/NOTICE.md) 与 [`LICENSE`](jnu-thesis-latex/assets/template/LICENSE)）。
+- `templates/` 中的 PPT 模板、`themes/` 中的背景/校徽/照片、`jnu-thesis-latex/assets/template/figs/` 中的校徽校名以及 `jnu-thesis-latex/assets/official/` 中的学校官方文件，相关权利均归暨南大学及原权利人所有，不在 MIT 许可范围内，仅供本校学生在符合学校规定的场合使用。本项目为学生自发的开源工具，并非暨南大学官方项目。
